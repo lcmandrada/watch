@@ -9,5 +9,12 @@ dependencies = []
 [dependency-groups]
 dev = [
     "pre-commit>=4.4.0",
+    "pytest>=9.0.1",
     "ruff>=0.14.5",
+]
+
+[tool.ruff]
+exclude = [
+    "env",
+    "tests",
 ]
