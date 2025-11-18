@@ -45,3 +45,7 @@ test-cov-html:
 # Clean and install project
 install: clean
 	uv sync
+
+# Create detect-secrets baseline
+secret-baseline:
+	uv run detect-secrets scan > .secrets.baseline
