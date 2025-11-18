@@ -20,7 +20,7 @@ clean-test:
 	rm -fr .pytest_cache
 
 # Run formatters, checkers and tests
-verify: format lint test
+verify: format lint type test
 
 # Format imports and code
 format:
@@ -29,6 +29,10 @@ format:
 # Check lint
 lint:
 	uv run ruff check --fix
+
+# Check type hint
+type:
+	uv run pyright
 
 # Run unit tests
 test:
