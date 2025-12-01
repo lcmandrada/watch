@@ -24,3 +24,4 @@ exclude = [
     "env",
     "tests",
 ]
+extend-select = ["I"]

@@ -1,7 +1,7 @@
-from settings_doc.main import generate
-from settings_doc import OutputFormat
-
 import sys
+
+from settings_doc import OutputFormat
+from settings_doc.main import generate
 
 from src import config
 
