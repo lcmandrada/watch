@@ -15,3 +15,12 @@ repos:
     hooks:
       - id: detect-secrets
         args: ["--baseline", ".secrets.baseline"]
+  - repo: local
+    hooks:
+      - id: settings-doc-dotenv
+        name: Create .env.example from Settings
+        entry: make env-example
+        language: system
+        types: []
+        pass_filenames: false
+        always_run: true

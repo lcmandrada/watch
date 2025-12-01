@@ -53,3 +53,7 @@ install: clean
 # Create detect-secrets baseline
 secret-baseline:
 	uv run detect-secrets scan > .secrets.baseline
+
+# Create .env.example from settings class.
+env-example:
+	uv run python -m scripts.settings
