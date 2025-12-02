@@ -1,0 +1,46 @@
+name: Continuous Integration
+
+on:
+  pull_request:
+    branches:
+      - "*"
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        python-version: [3.12.12]
+        os: [ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    # Should not take more than 10 mins.
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # This can be faster than uv python install,
+      # because GitHub caches the Python versionsalongside the runner.
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install project
+        run: make install
+
+      - name: Format and check
+        run: make check
+
+      - name: Test with coverage
+        run: make test-cov-xml
+
+      - name: Comment coverage
+        uses: MishaKav/pytest-coverage-comment@main
+        with:
+          pytest-xml-coverage-path: ./coverage.xml
+          junitxml-path: ./pytest.xml

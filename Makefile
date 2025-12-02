@@ -20,7 +20,10 @@ clean-test:
 	rm -fr .pytest_cache
 
 # Run formatters, checkers and tests
-verify: format lint type test
+verify: check test
+
+# Run formatters and checkers
+check: format lint type
 
 # Format imports and code
 format:
@@ -40,15 +43,23 @@ test:
 
 # Run unit tests with coverage output to terminal
 test-cov:
-	uv pytest --cov=${PACKAGE} --cov-report=term
+	uv run pytest --cov=${PACKAGE} --cov-report=term
 
 # Run unit tests with coverage output to HTML
 test-cov-html:
-	uv pytest --cov=${PACKAGE} --cov-report=term --cov-report=html
+	uv run pytest --cov=${PACKAGE} --cov-report=term --cov-report=html
+
+# Run unit tests with coverage output to XML
+test-cov-xml:
+	uv run pytest --cov=${PACKAGE} --cov-report=term --cov-report=xml:coverage.xml --junitxml=pytest.xml
 
 # Clean and install project
 install: clean
-	uv sync
+	uv sync --locked --all-extras --dev
+
+# Clean and install project without dev
+install-prod: clean
+	uv sync --locked --no-dev 
 
 # Create detect-secrets baseline
 secret-baseline:
