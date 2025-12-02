@@ -5,6 +5,10 @@ on:
     branches:
       - "*"
 
+permissions:
+  contents: read # Required for checkout and comparing commits
+  pull-requests: write # Required for creating/updating PR comments
+
 jobs:
   build:
     strategy:
