@@ -48,3 +48,4 @@ jobs:
         with:
           pytest-xml-coverage-path: ./coverage.xml
           junitxml-path: ./pytest.xml
+          remove-link-from-badge: true
